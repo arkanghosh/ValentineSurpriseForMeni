@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meni, My Forever Valentine</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #dc143c);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .buttons {
+            margin-top: 30px;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #yes:hover {
+            background-color: #ff1493;
+            transform: scale(1.1);
+        }
+        #no {
+            background-color: #dc143c;
+            color: white;
+            position: relative;
+        }
+        #no:hover {
+            background-color: #b22222;
+        }
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: radial-gradient(circle at 50% 30%, #ff69b4, #ff1493);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: #fff;
+        }
+        .balloon:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .balloon:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .balloon:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .balloon:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .balloon:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .balloon:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .balloon:nth-child(7) { left: 70%; animation-delay: 6s; }
+        .balloon:nth-child(8) { left: 80%; animation-delay: 7s; }
+        .balloon:nth-child(9) { left: 90%; animation-delay: 8s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(-45deg);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { top: 0; left: 10px; }
+        .heart:nth-child(10) { top: 20%; left: 15%; animation-delay: 0s; }
+        .heart:nth-child(11) { top: 30%; left: 85%; animation-delay: 1s; }
+        .heart:nth-child(12) { top: 50%; left: 10%; animation-delay: 2s; }
+        .heart:nth-child(13) { top: 70%; left: 90%; animation-delay: 3s; }
+        @keyframes pulse {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.2); }
+        }
+        #message {
+            display: none;
+            font-size: 1.8em;
+            margin-top: 20px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.5;
+        }
+        .love-note {
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="container">
+        <h1>Meni, My Sweetheart</h1>
+        <div class="subtitle">Will you forgive me and be my Valentine again? 💖</div>
+        <div class="buttons">
+            <button id="yes">Yes</button>
+            <button id="no">No</button>
+        </div>
+        <div id="message">
+            <p>Oh, Meni, my dearest love! You've stolen my heart like a sneaky little ghost in the night, and I wouldn't have it any other way. I'm so sorry for our silly argument – it was my fault for being such a goofy Ghost. You mean the world to me, more than all the chocolates and roses in the universe. Let's make up, because my heart beats only for you, my one and only Meni. Happy Valentine's Day, forever yours❤️😘</p>
+            <div class="love-note">With all my cheesy love, your Ghost❤️</div>
+        </div>
+    </div>
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const message = document.getElementById('message');
+
+        // Function to move the No button randomly
+        function moveNoButton() {
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+
+            let newLeft = Math.random() * (containerRect.width - buttonRect.width);
+            let newTop = Math.random() * (containerRect.height - buttonRect.height);
+
+            // Ensure it doesn't go off-screen
+            newLeft = Math.max(0, Math.min(newLeft, containerRect.width - buttonRect.width));
+            newTop = Math.max(0, Math.min(newTop, containerRect.height - buttonRect.height));
+
+            noButton.style.position = 'absolute';
+            noButton.style.left = newLeft + 'px';
+            noButton.style.top = newTop + 'px';
+        }
+
+        // Move on hover
+        noButton.addEventListener('mouseover', moveNoButton);
+
+        // Move on click (to prevent accidental clicks)
+        noButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Yes button action
+        yesButton.addEventListener('click', function() {
+            message.style.display = 'block';
+            noButton.style.display = 'none'; // Hide No button after Yes is clicked
+        });
+    </script>
+</body>
+</html>
